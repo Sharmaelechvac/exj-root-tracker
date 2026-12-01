@@ -5,13 +5,13 @@
    Inspection Records (article.hp-insp), the crew-record sections (.section —
    Materials, Prints/drawings, Job details, Inspections box, phase photo
    checklists, Other Photos) and the property map (.dvmap).
-   Sections start expanded, except the long ones, which start collapsed:
-   phase photo checklists, Prints/Materials (drawings), Other Photos, and the
-   "Also on This Permit" builder-inspections card.
+   Sections ALL start expanded on load (Sanjay 2026-12-01, later the same
+   day: every menu/dropdown uncollapsed by default). Toggles still work.
    Presentation only — no page data is changed. Safe to run more than once
    (the SPA shell swaps house pages without a full reload). */
 (function () {
   function startCollapsed(sec) {
+    return false; /* Sanjay 2026-12-01 (later same day): ALL sections start EXPANDED by default — nothing folded on load. Toggles still work. */
     if (sec.id && sec.id.indexOf("phase-") === 0) return true;
     if (sec.classList.contains("prints")) return true;
     var h2 = sec.querySelector(":scope > h2");
