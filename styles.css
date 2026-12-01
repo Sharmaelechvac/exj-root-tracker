@@ -518,3 +518,12 @@ body.lb-open{overflow:hidden}
 .coc-sec .kicker{font-size:.95rem}
 .coc-hero .eb{font-size:.95rem}
 .hub-tile .hub-kicker{font-size:.9rem}
+
+/* ===== Collapsible sections — house pages (Sanjay 2026-12-01: all parts of the tracker collapsible) =====
+   collapse.js adds a chevron button to each section heading (.sk-collapse-head);
+   .sk-collapsed hides everything in the section except that heading. */
+.sk-collapse-head{position:relative;padding-right:60px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sk-collapse-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);width:48px;height:48px;min-width:48px;border-radius:50%;border:2px solid #0058a3;background:#fff;color:#0058a3;font-size:22px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2}
+.sk-collapse-btn:active{background:#e3eefb}
+.hp-insp .sk-collapse-btn{width:44px;height:44px;min-width:44px;font-size:20px}
+.sk-collapsed>*:not(.sk-collapse-head){display:none!important}
