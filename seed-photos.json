@@ -318,5 +318,69 @@
   "name": "14065-rough-in-walkthrough.mp4",
   "taken_at": "2026-12-04T12:00:00",
   "media_type": "video/mp4"
+ },
+ {
+  "job": "14065",
+  "caption": "HVAC ROUGH · Main trunk line in trusses — wide shot",
+  "url": "seed-photos/14065-hvac-rough-trunk-wide.jpg?v=10",
+  "name": "14065-hvac-rough-trunk-wide.jpg",
+  "taken_at": "2026-12-04T12:05:00",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "14065",
+  "caption": "HVAC ROUGH · Duct runs in trusses",
+  "url": "seed-photos/14065-hvac-rough-duct-runs.jpg?v=10",
+  "name": "14065-hvac-rough-duct-runs.jpg",
+  "taken_at": "2026-12-04T12:08:00",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "14065",
+  "caption": "HVAC ROUGH · Ductwork over living area",
+  "url": "seed-photos/14065-hvac-rough-living-ductwork.jpg?v=10",
+  "name": "14065-hvac-rough-living-ductwork.jpg",
+  "taken_at": "2026-12-04T12:11:00",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "14065",
+  "caption": "HVAC ROUGH · Vent boots and ductwork — ceiling view",
+  "url": "seed-photos/14065-hvac-rough-boots-ceiling.jpg?v=10",
+  "name": "14065-hvac-rough-boots-ceiling.jpg",
+  "taken_at": "2026-12-04T12:14:00",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "14065",
+  "caption": "HVAC ROUGH · Supply boot and flex runs",
+  "url": "seed-photos/14065-hvac-rough-supply-boot.jpg?v=10",
+  "name": "14065-hvac-rough-supply-boot.jpg",
+  "taken_at": "2026-12-04T12:17:00",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "14065",
+  "caption": "HVAC ROUGH · Trunk line and vent boot — hallway",
+  "url": "seed-photos/14065-hvac-rough-hallway-trunk.jpg?v=10",
+  "name": "14065-hvac-rough-hallway-trunk.jpg",
+  "taken_at": "2026-12-04T12:20:00",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "14065",
+  "caption": "HVAC ROUGH · Flex duct drop at air handler platform",
+  "url": "seed-photos/14065-hvac-rough-flex-drop.jpg?v=10",
+  "name": "14065-hvac-rough-flex-drop.jpg",
+  "taken_at": "2026-12-04T12:23:00",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "14065",
+  "caption": "HVAC ROUGH · Lineset stub-out — exterior wall",
+  "url": "seed-photos/14065-hvac-rough-lineset-stub-out.jpg?v=10",
+  "name": "14065-hvac-rough-lineset-stub-out.jpg",
+  "taken_at": "2026-12-04T12:26:00",
+  "media_type": "image/jpeg"
  }
 ]
