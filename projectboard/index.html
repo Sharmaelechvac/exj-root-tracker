@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><script>(function(){try{if(localStorage.getItem("sk-scheme")==="dark"){var d=document.documentElement;d.setAttribute("data-scheme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d.getAttribute("data-theme")==="track"?"#1C1C1E":"#1a2f61"}}catch(e){}})()</script>
 <link rel="stylesheet" href="https://sharma-kit.sharma-crew.workers.dev/sharma-kit.css"><script src="https://sharma-kit.sharma-crew.workers.dev/sharma-kit.js" defer></script>
-<link rel="stylesheet" href="../styles.css?v=37">
+<link rel="stylesheet" href="../styles.css?v=38">
 <link rel="stylesheet" href="../sk-bridge.css?v=6">
-<link rel="icon" href="../sharmatrack-app-icon.png">
-<link rel="apple-touch-icon" href="../sharmatrack-app-icon.png">
+<link rel="icon" href="icon-on-navy.svg">
+<link rel="apple-touch-icon" href="icon-1024.png">
 <style>
 /* ProjectBoard — one glance: every address, its phase (trade named), its ready date.
    Navy #264387 + gold #F0A846. Light by default; follows the shared Light/Dark switch
@@ -67,6 +67,8 @@ html[data-scheme="dark"] img.logo-dark{display:block !important}
 .pb-foot b{display:block;font-size:18px;font-weight:900;letter-spacing:.2em;color:var(--pb-head);margin-top:8px}
 .pb-foot span{display:block;font-size:18px;font-weight:700;color:var(--pb-mut);margin-top:2px}
 @media (prefers-reduced-motion:reduce){.pb-skel{animation:none}.pb-card{transition:none}}
+.pb-lockup-h{margin:4px 0 8px;text-align:center}
+.pb-lockup{height:56px;width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}
 </style>
 </head><body class="sk">
 <div class="sk-offline" aria-live="polite"></div>
@@ -75,7 +77,10 @@ html[data-scheme="dark"] img.logo-dark{display:block !important}
     <span class="pb-plate"><img src="../logo.png?v=2" alt="Sharma Electric &amp; HVAC"></span>
     <span class="pb-plate"><img src="../logo-exj.png" alt="EXJ Root LLC" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pb-init',textContent:'EXJ'}))"></span>
   </div>
-  <h1>ProjectBoard</h1>
+  <h1 class="pb-lockup-h">
+    <img class="pb-lockup logo-light" src="../logo-projectboard-lockup.svg" alt="ProjectBoard">
+    <img class="pb-lockup logo-dark" src="../logo-projectboard-lockup-dark.svg" alt="">
+  </h1>
   <p class="pb-sub">EXJ Root · every address at a glance</p>
   <div id="pb-stats" class="pb-stats" aria-live="polite"></div>
   <div id="pb-list"><div class="pb-skel"></div><div class="pb-skel"></div><div class="pb-skel"></div></div>
