@@ -1,0 +1,27 @@
+{
+  "builder": "exj",
+  "name": "EXJ Root",
+  "note": "Phases and ready dates are copied from each home's own page (the 'What's Next' stage list and 'Ready dates on record'). A lane with ready = null shows 'Date TBD'. Never guess a date here; run tools/projectboard_check.py after every edit.",
+  "houses": [
+    {"dir":"16321","address":"16321 SW 26th Terrace Rd","group":"Morgan Weston","updated":"2026-11-23","status":"TUG passed Nov 17",
+     "lanes":[{"trade":"Electrical","phase":"Electrical Rough-In","ready":"2026-12-01"},{"trade":"HVAC","phase":"HVAC Rough-In","ready":"2026-11-28"}]},
+    {"dir":"14065","address":"14065 SW 48th Avenue","group":"Infinity","updated":"2026-11-23","status":"TUG passed Nov 17",
+     "lanes":[{"trade":"Electrical","phase":"Electrical Rough-In","ready":"2026-12-03"},{"trade":"HVAC","phase":"HVAC Rough-In","ready":"2026-12-02"}]},
+    {"dir":"212","address":"212 Marion Oaks Golf Rd","group":"Morgan Weston","updated":"2026-12-01","status":"Rough-ins passed Dec 1",
+     "lanes":[{"trade":"Electrical","phase":"Electrical Trim","ready":null},{"trade":"HVAC","phase":"HVAC Machine & Trims","ready":null}]},
+    {"dir":"17385","address":"17385 SW 25th Cir","group":"Infinity","updated":"2026-12-01","status":"Rough-ins passed Dec 1",
+     "lanes":[{"trade":"Electrical","phase":"Electrical Trim","ready":null},{"trade":"HVAC","phase":"HVAC Machine & Trims","ready":null}]},
+    {"dir":"601","address":"601 Marion Oaks Golf Rd","group":"Morgan Weston","updated":"2026-11-23","status":"TUG passed Nov 17",
+     "lanes":[{"trade":"Electrical","phase":"Electrical Rough-In","ready":null},{"trade":"HVAC","phase":"HVAC Rough-In","ready":null}]},
+    {"dir":"498","address":"498 Marion Oaks Golf Rd","group":"Morgan Weston","updated":"2026-11-24","status":"TUG passed Nov 25",
+     "lanes":[{"trade":"Electrical","phase":"Electrical Rough-In","ready":null}]},
+    {"dir":"15133","address":"15133 SW 27th Ct","group":"Morgan Weston","updated":"2026-11-24","status":"Underground done",
+     "lanes":[{"trade":"Electrical","phase":"Electrical TUG Install","ready":null}]},
+    {"dir":"2670","address":"2670 SW 177 Place Rd","group":"Morgan Weston","updated":"2026-11-24","status":"Underground done Nov 23",
+     "lanes":[{"trade":"Electrical","phase":"Electrical TUG Install","ready":null}]},
+    {"dir":"6188","address":"6188 SW 174th Place","group":"Morgan Weston","updated":"2026-11-24","status":"Site not ready Nov 23 · reschedule pending",
+     "lanes":[{"trade":"Electrical","phase":"Electrical Underground","ready":null}]},
+    {"dir":"16463","address":"16463 SE 89th Terrace","group":"Infinity","updated":"2026-11-24","status":"Underground ran Nov 23 · foundation next",
+     "lanes":[{"trade":"Electrical","phase":"Electrical Underground","ready":null}]}
+  ]
+}
