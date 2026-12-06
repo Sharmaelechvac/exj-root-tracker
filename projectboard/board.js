@@ -45,7 +45,8 @@
     if (h.group === "Infinity") {
       mark = '<img class="pb-glogo" src="' + root + 'logo-infinity.svg" alt="Infinity Homes Developments">';
     } else if (h.group === "Morgan Weston") {
-      mark = '<img class="pb-glogo pb-glogo--mw" src="' + root + 'logo-morgan-weston.svg" alt="Morgan Weston Development">';
+      mark = '<img class="pb-glogo pb-glogo--mw logo-light" src="' + root + 'logo-morgan-weston.svg" alt="Morgan Weston Development">' +
+        '<img class="pb-glogo pb-glogo--mw logo-dark" src="' + root + 'logo-morgan-weston-on-dark.svg" alt="">';
     } else {
       mark = '<span class="pb-gname">' + esc(h.group) + '</span>';
     }
