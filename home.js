@@ -98,6 +98,10 @@
     if (!s || !s.src) return "";
     return s.src.replace(/home\.js(?:\?.*)?$/, "");
   })();
+  document.querySelectorAll(".blogo img").forEach(function (im) {
+    im.src = ASSET_BASE + "logo-exj.png";
+  });
+
   function loadSeedsThenCounts() {
     fetch(ASSET_BASE + "seed-photos.json")
       .then(function (r) { return r.ok ? r.json() : []; })

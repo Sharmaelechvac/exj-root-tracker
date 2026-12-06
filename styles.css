@@ -229,7 +229,7 @@ details.section li{margin-bottom:8px}
 .searchbar{margin-bottom:12px}
 .searchbar input{width:100%;font-size:1.1rem;padding:15px 16px;border-radius:16px;color:var(--ink);
   border:1.5px solid #bcd6ee;background:rgba(255,255,255,.97);box-shadow:var(--sh-pop)}
-.jobbtn .b2{color:#55708c;font-size:1rem}
+.jobbtn .b2{color:#55708c;font-size:1rem;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding-right:40px}
 .jobbtn .crow{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
 .jobbtn .prog{font-weight:900;font-size:.95rem;background:#eaf2fb;color:#004585;
   border:1px solid #bcd6ee;border-radius:999px;padding:3px 12px}
@@ -481,12 +481,12 @@ body.lb-open{overflow:hidden}
 .backhome{display:block;padding:10px 16px 8px;color:#004585;font-weight:800;text-decoration:none;font-size:.95rem}
 .backhome:active{opacity:.7}
 
-/* Builder logo chip (company-logos workstream, 2026-11-19): the real logo
-   file covers a navy initials badge; if the file is missing the badge
-   shows, so a real logo can be dropped in later with no markup change. */
-.blogo { position:relative; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; background:#0058a3; vertical-align:-9px; margin-right:7px; overflow:hidden; flex:0 0 auto; }
-.blogo__init { color:#fff; font-weight:800; font-size:13px; letter-spacing:.02em; }
-.blogo img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; }
+/* Builder logo chip: official EXJ Root wordmark on a white plate.
+   The mark is wide (not a square), so the chip is a short rounded rectangle. */
+.blogo { display:inline-flex; align-items:center; justify-content:center; height:36px; width:auto; max-width:168px; padding:4px 8px; border-radius:8px; background:#fff; border:1px solid #d9e6f2; vertical-align:middle; margin-right:0; overflow:hidden; flex:0 0 auto; }
+.blogo__init { color:#0058a3; font-weight:800; font-size:13px; letter-spacing:.02em; }
+.blogo img { position:static; width:auto; height:28px; max-width:152px; object-fit:contain; display:block; background:transparent; }
+.blogo:has(img) .blogo__init { display:none; }
 
 /* Type bump (2026-11-20, Sanjay: "Wording is a bit small on the builder jobs
    pages"): small labels, captions and status lines raised to readable
