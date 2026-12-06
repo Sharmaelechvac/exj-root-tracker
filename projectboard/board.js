@@ -39,12 +39,24 @@
       '<span class="pb-phase">' + esc(l.phase) + '</span>' +
       '<span class="pb-chip ' + st + '">' + esc(chip) + '</span></div>';
   }
+  
+  function groupLine(h) {
+    var mark;
+    if (h.group === "Infinity") {
+      mark = '<img class="pb-glogo" src="../logo-infinity.png" alt="Infinity Homes Developments">';
+    } else if (h.group === "Morgan Weston") {
+      mark = '<span class="pb-init" aria-label="Morgan Weston">MW</span>';
+    } else {
+      mark = '<span class="pb-gname">' + esc(h.group) + '</span>';
+    }
+    return '<div class="pb-grp">' + mark + '<span class="pb-city">Ocala, FL</span></div>';
+  }
   function cardHtml(h, today) {
     var meta = esc(h.status || "") + (h.updated ? (h.status ? " \u00b7 " : "") + '<span style="white-space:nowrap">updated ' + esc(shortDate(h.updated)) + '</span>' : "");
     var label = h.address + ". " + h.lanes.map(function (l) { return l.phase + ", " + (parse(l.ready) ? "ready " + longDate(l.ready) : "date to be determined"); }).join(". ");
     return '<a class="pb-card" href="#/' + esc(h.dir) + '/" aria-label="' + esc(label) + '">' +
       '<h3 class="pb-addr">' + esc(h.address) + '</h3>' + CHEV +
-      '<div class="pb-grp">' + esc(h.group) + ' · Ocala, FL</div>' +
+      groupLine(h) +
       h.lanes.map(function (l) { return laneHtml(l, today); }).join("") +
       (meta ? '<div class="pb-meta">' + meta + '</div>' : "") + '</a>';
   }
