@@ -242,9 +242,18 @@
       <div class="upnote" id="jm-note"></div>
     </form>
   </div>
-  <div class="phasetabs" role="tablist">
+  <div class="tradeswitch" role="tablist" aria-label="Trade">
+    <button type="button" data-trade="elec" class="on"><img class="trade-ic" src="../icon-elec.png" alt=""><span data-i18n="tradeElec">Electric</span></button>
+    <button type="button" data-trade="hvac"><img class="trade-ic" src="../icon-hvac.png" alt=""><span data-i18n="tradeHvac">HVAC</span></button>
+  </div>
+  <div class="phasetabs" id="tabs-elec" role="tablist">
     <button type="button" data-phase="ug" class="on" data-i18n="tabUg">Underground</button>
+    <button type="button" data-phase="tug" data-i18n="tabTug">TUG</button>
+    <button type="button" data-phase="rough" data-i18n="tabRough">Rough-in</button>
     <button type="button" data-phase="trim" data-i18n="tabTrim">Trim</button>
+  </div>
+  <div class="phasetabs" id="tabs-hvac" role="tablist" hidden>
+    <button type="button" data-phase="hrough" data-i18n="tabHRough">HVAC Rough</button>
     <button type="button" data-phase="htrim" data-i18n="tabHTrim">Machine &amp; Trims</button>
   </div>
   <div class="section" id="phase-ug">
@@ -258,7 +267,29 @@
     </div>
   </div>
   </div>
-  <div class="section" id="phase-trim" hidden>
+    <div class="section" id="phase-tug" hidden>
+    <h2><span data-i18n="tugIn">TUG Install</span> — <span id="tug-done">0 photos</span></h2>
+    <div id="tug-tiles"></div>
+    <div class="freecap">
+      <input type="text" id="tug-caption" data-i18n-ph="tugCapPh" placeholder="Write a caption for the photo(s)" autocomplete="off">
+      <div class="btns">
+        <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="tugfree"></label>
+        <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="tugfree"></label>
+      </div>
+    </div>
+  </div>
+<div class="section" id="phase-rough" hidden>
+    <h2><span data-i18n="roughIn">Electrical Rough-in</span> — <span id="rough-done">0 photos</span></h2>
+    <div id="rough-tiles"></div>
+    <div class="freecap">
+      <input type="text" id="rough-caption" data-i18n-ph="tugCapPh" placeholder="Write a caption for the photo(s)" autocomplete="off">
+      <div class="btns">
+        <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="roughfree"></label>
+        <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="roughfree"></label>
+      </div>
+    </div>
+  </div>
+<div class="section" id="phase-trim" hidden>
     <h2><span data-i18n="trimIn">Electrical Trim</span> — <span id="trim-done">0 of 12 done</span></h2>
 
   <div class="capcard" id="tcap-0">
@@ -347,7 +378,18 @@
   </div>
   </div>
 
-  <div class="section" id="phase-htrim" hidden>
+  <div class="section" id="phase-hrough" hidden>
+    <h2><span data-i18n="hroughIn">HVAC Rough-in</span> — <span id="hrough-done">0 photos</span></h2>
+    <div id="hrough-tiles"></div>
+    <div class="freecap">
+      <input type="text" id="hrough-caption" data-i18n-ph="tugCapPh" placeholder="Write a caption for the photo(s)" autocomplete="off">
+      <div class="btns">
+        <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="hroughfree"></label>
+        <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="hroughfree"></label>
+      </div>
+    </div>
+  </div>
+<div class="section" id="phase-htrim" hidden>
     <h2><span data-i18n="htrimIn">HVAC Machine & Trims Install</span> — <span id="htrim-done">0 of 12 done</span></h2>
 
   <div class="capcard" id="htcap-0">
