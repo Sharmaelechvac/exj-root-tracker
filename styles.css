@@ -533,10 +533,15 @@ body.lb-open{overflow:hidden}
 .hub-tile--pb .hub-sub{font-size:1.125rem;font-weight:700;color:#F0A846}
 .hub-tile--pb .hub-kicker{font-size:1.125rem}
 
-/* Builder logos on hub tiles (Sanjay 2026-12-05: logos instead of names).
-   Infinity: official logo from infinityhomesgroup.com. Morgan Weston: no official logo on file, initials badge. */
+/* Builder logos on hub tiles and Jobs-list headings (Sanjay 2026-12-05: logos instead of names).
+   Infinity: official logo from infinityhomesgroup.com.
+   Morgan Weston: official logos from morganwestondevelopment.com (header mark on light, footer mark on navy). */
 .hub-tile--logo{align-items:flex-start;padding:20px 22px 22px}
 .hub-logo-wrap{display:flex;align-items:center;min-height:88px;margin-top:6px;align-self:flex-start}
 .hub-logo-wrap--dark{background:#0d1118;border-radius:12px;padding:4px 6px}
 .hub-logo{height:96px;width:auto;max-width:100%;object-fit:contain;display:block;border-radius:8px}
+.hub-logo--mw{height:108px;border-radius:0}
 .hub-initials{display:inline-flex;align-items:center;justify-content:center;min-height:64px;min-width:128px;padding:8px 20px;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid #F0A846;color:#F0A846;font-size:32px;font-weight:900;letter-spacing:.1em}
+h3.hub-group{font-size:0;letter-spacing:0;text-transform:none;color:transparent;margin:22px 2px 10px;min-height:48px;display:flex;align-items:center}
+.hub-group-logo{height:118px;width:auto;max-width:280px;object-fit:contain;display:block}
+.hub-group-logo--inf{height:72px;border-radius:10px;background:#0d1118;padding:2px 4px}
