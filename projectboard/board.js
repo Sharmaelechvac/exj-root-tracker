@@ -167,7 +167,8 @@
     render(false);
     var w = $("pb-scroll"); if (w) { w.scrollLeft = 0; w.scrollTop = 0; }
   });
-  $("pb-q").addEventListener("input", function () { S.q = this.value; render(true); });
+  $("pb-q").addEventListener("input", function () { S.q = this.value; $("pb-x").hidden = !S.q; render(true); });
+  $("pb-x").addEventListener("click", function () { $("pb-q").value = ""; S.q = ""; this.hidden = true; render(true); $("pb-q").focus(); });
   $("pb-q").addEventListener("keydown", function (e) { if (e.key === "Enter") this.blur(); });
   window.addEventListener("resize", function () { edges(); fit(); });
 

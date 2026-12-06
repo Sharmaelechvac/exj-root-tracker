@@ -49,6 +49,9 @@ html[data-scheme="dark"] .pb-q:focus{outline-color:var(--pb-gold)}
 html[data-scheme="dark"] .pb-chipf.on{background:var(--pb-gold);border-color:var(--pb-gold);color:#1a1405}
 .pb-chipf:active{opacity:.7}
 .pb-qw{position:relative}
+.pb-q::-webkit-search-cancel-button,.pb-q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.pb-x{position:absolute;right:4px;top:0;width:48px;height:48px;border:0;background:none;color:var(--pb-mut);font:700 26px/48px inherit;font-family:inherit;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pb-x[hidden]{display:none}
 .pb-count{position:absolute;right:56px;top:0;height:48px;line-height:48px;font-size:18px;font-weight:700;color:var(--pb-mut);pointer-events:none}
 .pb-fl{margin-bottom:10px}
 /* table */
@@ -128,7 +131,7 @@ html[data-scheme="dark"] .pb-c.ready{border-color:#8da4e6}
       <img class="pb-lockup logo-light" src="../logo-projectboard-lockup.svg" alt="ProjectBoard">
       <img class="pb-lockup logo-dark" src="../logo-projectboard-lockup-dark.svg" alt="">
     </h1>
-    <div class="pb-qw"><input id="pb-q" class="pb-q" type="search" inputmode="search" enterkeyhint="search" placeholder="Search address" aria-label="Search address" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span class="pb-count" id="pb-count" aria-live="polite"></span></div>
+    <div class="pb-qw"><input id="pb-q" class="pb-q" type="search" inputmode="search" enterkeyhint="search" placeholder="Search address" aria-label="Search address" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span class="pb-count" id="pb-count" aria-live="polite"></span><button type="button" class="pb-x" id="pb-x" aria-label="Clear search" hidden>&#10005;</button></div>
     <div class="pb-fl" id="pb-filters">
       <div class="pb-chips" id="pb-fg" role="group" aria-label="Filter by builder"></div>
       <div class="pb-chips" id="pb-fs" role="group" aria-label="Filter by open stage"></div>
