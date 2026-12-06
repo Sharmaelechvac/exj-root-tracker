@@ -391,6 +391,11 @@ body:has(.wrap.home){background:#fff}
 
 /* EXJ Root edition additions */
 .builder-ed{text-align:center;color:#2f7fc4;font-weight:800;letter-spacing:.06em;font-size:.95rem;margin:6px auto 2px}
+.builder-ed--logo{margin:8px auto 10px;display:flex;justify-content:center;align-items:center}
+.builder-ed-plate{display:inline-flex;align-items:center;justify-content:center;height:56px;max-width:280px;padding:6px 14px;background:#fff;border:1px solid #d9e6f2;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.builder-ed-plate img{height:44px;width:auto;max-width:252px;object-fit:contain;display:block}
+html[data-scheme="dark"] .builder-ed-plate{border-color:#3a4254}
+
 .empty-houses{border:1.5px dashed #c9dcf2;border-radius:14px;background:#f4f8fc;color:#55708c;
   text-align:center;font-weight:700;padding:22px 16px;margin:10px auto;max-width:560px}
 .duo-exjtxt{text-align:center;align-items:center}

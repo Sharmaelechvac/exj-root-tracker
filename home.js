@@ -98,7 +98,7 @@
     if (!s || !s.src) return "";
     return s.src.replace(/home\.js(?:\?.*)?$/, "");
   })();
-  document.querySelectorAll(".blogo img").forEach(function (im) {
+  document.querySelectorAll(".blogo img, .builder-ed-plate img").forEach(function (im) {
     im.src = ASSET_BASE + "logo-exj.png";
   });
 
