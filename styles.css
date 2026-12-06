@@ -229,7 +229,7 @@ details.section li{margin-bottom:8px}
 .searchbar{margin-bottom:12px}
 .searchbar input{width:100%;font-size:1.1rem;padding:15px 16px;border-radius:16px;color:var(--ink);
   border:1.5px solid #bcd6ee;background:rgba(255,255,255,.97);box-shadow:var(--sh-pop)}
-.jobbtn .b2{color:#55708c;font-size:1rem}
+.jobbtn .b2{color:#55708c;font-size:1rem;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding-right:40px}
 .jobbtn .crow{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
 .jobbtn .prog{font-weight:900;font-size:.95rem;background:#eaf2fb;color:#004585;
   border:1px solid #bcd6ee;border-radius:999px;padding:3px 12px}
@@ -391,6 +391,11 @@ body:has(.wrap.home){background:#fff}
 
 /* EXJ Root edition additions */
 .builder-ed{text-align:center;color:#2f7fc4;font-weight:800;letter-spacing:.06em;font-size:.95rem;margin:6px auto 2px}
+.builder-ed--logo{margin:8px auto 10px;display:flex;justify-content:center;align-items:center}
+.builder-ed-plate{display:inline-flex;align-items:center;justify-content:center;height:56px;max-width:280px;padding:6px 14px;background:#fff;border:1px solid #d9e6f2;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.builder-ed-plate img{height:44px;width:auto;max-width:252px;object-fit:contain;display:block}
+html[data-scheme="dark"] .builder-ed-plate{border-color:#3a4254}
+
 .empty-houses{border:1.5px dashed #c9dcf2;border-radius:14px;background:#f4f8fc;color:#55708c;
   text-align:center;font-weight:700;padding:22px 16px;margin:10px auto;max-width:560px}
 .duo-exjtxt{text-align:center;align-items:center}
@@ -481,12 +486,12 @@ body.lb-open{overflow:hidden}
 .backhome{display:block;padding:10px 16px 8px;color:#004585;font-weight:800;text-decoration:none;font-size:.95rem}
 .backhome:active{opacity:.7}
 
-/* Builder logo chip (company-logos workstream, 2026-11-19): the real logo
-   file covers a navy initials badge; if the file is missing the badge
-   shows, so a real logo can be dropped in later with no markup change. */
-.blogo { position:relative; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; background:#0058a3; vertical-align:-9px; margin-right:7px; overflow:hidden; flex:0 0 auto; }
-.blogo__init { color:#fff; font-weight:800; font-size:13px; letter-spacing:.02em; }
-.blogo img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; }
+/* Builder logo chip: official EXJ Root wordmark on a white plate.
+   The mark is wide (not a square), so the chip is a short rounded rectangle. */
+.blogo { display:inline-flex; align-items:center; justify-content:center; height:36px; width:auto; max-width:168px; padding:4px 8px; border-radius:8px; background:#fff; border:1px solid #d9e6f2; vertical-align:middle; margin-right:0; overflow:hidden; flex:0 0 auto; }
+.blogo__init { color:#0058a3; font-weight:800; font-size:13px; letter-spacing:.02em; }
+.blogo img { position:static; width:auto; height:28px; max-width:152px; object-fit:contain; display:block; background:transparent; }
+.blogo:has(img) .blogo__init { display:none; }
 
 /* Type bump (2026-11-20, Sanjay: "Wording is a bit small on the builder jobs
    pages"): small labels, captions and status lines raised to readable
@@ -529,19 +534,25 @@ body.lb-open{overflow:hidden}
 .sk-collapsed>*:not(.sk-collapse-head){display:none!important}
 
 /* ProjectBoard hub tile (navy + gold; only shown when projectboard/enabled.json lists this edition) */
-.hub-tile--pb{background:linear-gradient(135deg,#264387,#1a2f61);box-shadow:0 12px 26px rgba(38,67,135,.32);border-bottom:6px solid #F0A846;min-height:48px}
-.hub-tile--pb .hub-sub{font-size:1.125rem;font-weight:700;color:#F0A846}
-.hub-tile--pb .hub-kicker{font-size:1.125rem}
+.hub-tile--pb{background:linear-gradient(135deg,#264387,#1a2f61);box-shadow:0 12px 26px rgba(38,67,135,.32);border-bottom:6px solid #F0A846;min-height:48px;padding:22px 22px 24px}
+.hub-pb-lockup{display:flex;align-items:center;justify-content:center;gap:14px;min-height:64px}
+.hub-pb-icon{width:64px;height:64px;display:block;flex:0 0 auto}
+.hub-tile--pb .hub-name{color:#fff;line-height:1}
 
 /* Builder logos on hub tiles and Jobs-list headings (Sanjay 2026-12-05: logos instead of names).
    Infinity: official logo from infinityhomesgroup.com.
    Morgan Weston: official logos from morganwestondevelopment.com (header mark on light, footer mark on navy). */
-.hub-tile--logo{align-items:flex-start;padding:20px 22px 22px}
-.hub-logo-wrap{display:flex;align-items:center;min-height:88px;margin-top:6px;align-self:flex-start}
+.hub-tile--logo,.hub-tile--pb{align-items:center;text-align:center}
+.hub-tile--logo{padding:20px 22px 22px}
+.hub-logo-wrap{display:flex;align-items:center;justify-content:center;min-height:88px;margin-top:6px;align-self:center}
 .hub-logo-wrap--dark{background:#0d1118;border-radius:12px;padding:4px 6px}
 .hub-logo{height:96px;width:auto;max-width:100%;object-fit:contain;display:block;border-radius:8px}
 .hub-logo--mw{height:108px;border-radius:0}
 .hub-initials{display:inline-flex;align-items:center;justify-content:center;min-height:64px;min-width:128px;padding:8px 20px;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid #F0A846;color:#F0A846;font-size:32px;font-weight:900;letter-spacing:.1em}
-h3.hub-group{font-size:0;letter-spacing:0;text-transform:none;color:transparent;margin:22px 2px 10px;min-height:48px;display:flex;align-items:center}
+h3.hub-group{font-size:0;letter-spacing:0;text-transform:none;color:transparent;margin:22px 2px 10px;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;scroll-margin-top:calc(72px + env(safe-area-inset-top, 0px))}
 .hub-group-logo{height:118px;width:auto;max-width:280px;object-fit:contain;display:block}
 .hub-group-logo--inf{height:72px;border-radius:10px;background:#0d1118;padding:2px 4px}
+img.logo-dark{display:none !important}
+html[data-scheme="dark"] img.logo-light{display:none !important}
+html[data-scheme="dark"] img.logo-dark{display:block !important}
+

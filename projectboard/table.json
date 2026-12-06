@@ -1,0 +1,81 @@
+{
+  "builder": "exj",
+  "note": "Every stage and Sharma-trade inspection per house, copied from each home's own page (the 'What's Next' stage list, 'Completed Tasks' and 'Inspection Records'). A cell with no date has no date key. Never guess a date here; run tools/projectboard_table_check.py after every edit. Builder inspections on the same permit (plumbing, foundation, lintel, roof...) are not Sharma trades and are not in this file.",
+  "stages": [
+    {"id":"ug","label":"Underground","phase":"Electrical Underground"},
+    {"id":"tug","label":"TUG Install","phase":"Electrical TUG Install"},
+    {"id":"er","label":"Elec Rough\u2011In","phase":"Electrical Rough-In"},
+    {"id":"hr","label":"HVAC Rough\u2011In","phase":"HVAC Rough-In"},
+    {"id":"et","label":"Elec Trim","phase":"Electrical Trim"},
+    {"id":"hm","label":"HVAC Machine & Trims","phase":"HVAC Machine & Trims"}
+  ],
+  "inspections": [
+    {"id":"iug","label":"Underground","page":"Electrical Underground"},
+    {"id":"itug","label":"TUG","page":"(TUG) Preliminary Power Release"},
+    {"id":"ier","label":"Rough Elec","page":"Rough Electric"},
+    {"id":"ihr","label":"Rough HVAC","page":"Rough Mechanical"}
+  ],
+  "houses": [
+    {"dir":"16321","stages":{
+        "ug":{"s":"done","d":"2026-10-22","dateIs":"ready"},
+        "tug":{"s":"done","d":"2026-11-16"},
+        "er":{"s":"ready","d":"2026-12-01"},
+        "hr":{"s":"ready","d":"2026-11-28"},
+        "et":{"s":"todo"},"hm":{"s":"todo"}},
+      "insp":{"itug":{"s":"passed","d":"2026-11-17","no":"261558-2026"}}},
+    {"dir":"14065","stages":{
+        "tug":{"s":"done","d":"2026-11-16"},
+        "er":{"s":"ready","d":"2026-12-03"},
+        "hr":{"s":"ready","d":"2026-12-02"},
+        "et":{"s":"todo"},"hm":{"s":"todo"}},
+      "insp":{"itug":{"s":"passed","d":"2026-11-17","no":"261557-2026"}}},
+    {"dir":"212","stages":{
+        "ug":{"s":"done","d":"2026-10-22","dateIs":"ready"},
+        "tug":{"s":"done","d":"2026-11-09"},
+        "er":{"s":"done","d":"2026-11-24","text":"Nov 23\u201324"},
+        "hr":{"s":"done","d":"2026-11-18"},
+        "et":{"s":"todo"},"hm":{"s":"todo"}},
+      "insp":{
+        "itug":{"s":"passed","d":"2026-11-10","no":"261544-2026","prior":"Failed Nov 5 (#253731-2026), re-requested"},
+        "ier":{"s":"passed","d":"2026-12-01","no":"274273-2026"},
+        "ihr":{"s":"passed","d":"2026-11-19","no":"268802-2026"}}},
+    {"dir":"17385","stages":{
+        "ug":{"s":"done"},
+        "tug":{"s":"done","d":"2026-11-09"},
+        "er":{"s":"done","d":"2026-11-27","dateIs":"ready"},
+        "hr":{"s":"done","d":"2026-11-18","pre":"from ","dateIs":"started"},
+        "et":{"s":"todo"},"hm":{"s":"todo"}},
+      "insp":{
+        "itug":{"s":"passed","d":"2026-11-10","no":"261542-2026"},
+        "ier":{"s":"passed","d":"2026-12-01","no":"274269-2026"},
+        "ihr":{"s":"passed","d":"2026-12-01","no":"274270-2026"}}},
+    {"dir":"601","stages":{
+        "ug":{"s":"done","d":"2026-10-22","dateIs":"ready"},
+        "tug":{"s":"done","d":"2026-11-16"},
+        "er":{"s":"todo"},"hr":{"s":"todo"},"et":{"s":"todo"},"hm":{"s":"todo"}},
+      "insp":{"itug":{"s":"passed","d":"2026-11-17","no":"261556-2026"}}},
+    {"dir":"498","stages":{
+        "ug":{"s":"done"},
+        "tug":{"s":"done","d":"2026-11-23"},
+        "er":{"s":"todo"},"et":{"s":"todo"}},
+      "insp":{
+        "iug":{"s":"cancelled","d":"2026-11-06","no":"259763-2026"},
+        "itug":{"s":"passed","d":"2026-11-25","no":"269952-2026"}}},
+    {"dir":"15133","stages":{
+        "ug":{"s":"done"},
+        "tug":{"s":"todo"},"er":{"s":"todo"},"et":{"s":"todo"}},
+      "insp":{}},
+    {"dir":"2670","stages":{
+        "ug":{"s":"done","d":"2026-11-23"},
+        "tug":{"s":"todo"},"er":{"s":"todo"},"et":{"s":"todo"}},
+      "insp":{}},
+    {"dir":"6188","stages":{
+        "ug":{"s":"blocked","d":"2026-11-23"},
+        "tug":{"s":"todo"},"er":{"s":"todo"},"et":{"s":"todo"}},
+      "insp":{}},
+    {"dir":"16463","stages":{
+        "ug":{"s":"ran","d":"2026-11-23"},
+        "tug":{"s":"todo"},"er":{"s":"todo"},"et":{"s":"todo"}},
+      "insp":{}}
+  ]
+}
