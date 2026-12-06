@@ -45,7 +45,7 @@
     if (h.group === "Infinity") {
       mark = '<img class="pb-glogo" src="' + root + 'logo-infinity.svg" alt="Infinity Homes Developments">';
     } else if (h.group === "Morgan Weston") {
-      mark = '<span class="pb-init" aria-label="Morgan Weston">MW</span>';
+      mark = '<img class="pb-glogo pb-glogo--mw" src="' + root + 'logo-morgan-weston.svg" alt="Morgan Weston Development">';
     } else {
       mark = '<span class="pb-gname">' + esc(h.group) + '</span>';
     }
