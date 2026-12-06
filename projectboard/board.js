@@ -1,6 +1,6 @@
 /* ProjectBoard — one interactive table: a row per house, a column for every stage and every
-   Sharma-trade inspection, each with its date. Reads projectboard/table.json (stages + inspections,
-   copied from each house page) and data.json (which stages are open now). Read-only: no uploads, no
+   Sharma-trade inspection, each with its date. Reads ProjectBoard's no-prices feed (houses switched on there);
+   falls back to projectboard/table.json (stages + inspections, copied from each house page) and data.json (which stages are open now). Read-only: no uploads, no
    sign-in, no secrets, no prices. Last good data is kept on the phone so the table paints at once. */
 (function () {
   "use strict";
@@ -25,6 +25,10 @@
 
   function openIds(h) {                     // stages that are open now = the lanes on data.json
     var ids = [];
+    if (h.pb) {                             // from ProjectBoard: open = stages marked Ready or Started there
+      S.data.stages.forEach(function (s) { var c = h.stages[s.id]; if (c && (c.s === "ready" || c.s === "ran")) ids.push(s.id); });
+      return ids;
+    }
     (h.lanes || []).forEach(function (l) {
       S.data.stages.forEach(function (s) { if (s.phase === l.phase) ids.push(s.id); });
     });
@@ -110,7 +114,7 @@
         '<b>' + esc(h.address) + '</b><span class="pb-bld">' + esc(h.group) + '</span></a></th>' +
         d.stages.map(function (s) { return stageCell(h, s); }).join("") +
         d.inspections.map(function (i) { return inspCell(h, i); }).join("") + '</tr>';
-    }).join("") : '<tr><td class="none" colspan="' + (1 + d.stages.length + d.inspections.length) + '"><div class="pb-msg">No address matches. Clear the search or a filter.</div></td></tr>';
+    }).join("") : '<tr><td class="none" colspan="' + (1 + d.stages.length + d.inspections.length) + '"><div class="pb-msg">' + (d.houses.length ? "No address matches. Clear the search or a filter." : "No houses are switched on in ProjectBoard.") + '</div></td></tr>';
     var cols = '<colgroup><col class="ca">' + d.stages.map(function () { return '<col class="cs">'; }).join("") + d.inspections.map(function () { return '<col class="ci">'; }).join("") + '</colgroup>';
     return { html: cols + head + body, n: list.length };
   }
@@ -173,9 +177,35 @@
   window.addEventListener("resize", function () { edges(); fit(); });
 
   /* ---------- load ---------- */
-  function prep(a) {                                          // a = {board: data.json, table: table.json}
+  /* ProjectBoard is the source of truth (Dec 6 2026). When its feed loads, the table shows only the
+     houses switched on in ProjectBoard, with ProjectBoard's stages and inspections. If the feed can't
+     be reached, the table falls back to table.json/data.json exactly as before. */
+  var FEED = "https://sharma-books.sharma-crew.workers.dev/v1/track-feed";
+  var ST_FROM_PB = { done: "done", ready: "ready", started: "ran" };
+  function sameCell(a, b) { return a && b && a.s === b.s && (a.d || "") === (b.d || ""); }
+  function fromFeed(p, t) {
+    var stages = {}, insp = {}, ts = (t && t.stages) || {}, ti = (t && t.insp) || {};
+    Object.keys(p.stages || {}).forEach(function (k) {
+      var s = ST_FROM_PB[p.stages[k].s]; if (!s) return;
+      var c = { s: s }; if (p.stages[k].d) c.d = p.stages[k].d;
+      stages[k] = sameCell(ts[k], c) ? ts[k] : c;              // keep the house page's wording when the facts match
+    });
+    Object.keys(p.insp || {}).forEach(function (k) {
+      var c = { s: p.insp[k].s }; if (p.insp[k].d) c.d = p.insp[k].d; if (p.insp[k].no) c.no = p.insp[k].no;
+      insp[k] = sameCell(ti[k], c) ? ti[k] : c;
+    });
+    return { stages: stages, insp: insp };
+  }
+  function prep(a) {                                          // a = {board: data.json, table: table.json, feed: [..] or null}
     var byDir = {}; a.board.houses.forEach(function (h) { byDir[h.dir] = h; });
-    var houses = a.table.houses.map(function (t) {
+    var tByDir = {}; a.table.houses.forEach(function (t) { tByDir[t.dir] = t; });
+    var houses;
+    if (a.feed) {
+      houses = a.feed.map(function (p) {
+        var b = byDir[p.dir] || {}, f = fromFeed(p, tByDir[p.dir]);
+        return { dir: p.dir, address: b.address || String(p.address || p.dir).split(",")[0], group: b.group || "", lanes: b.lanes || [], stages: f.stages, insp: f.insp, updated: p.updated || b.updated, pb: true };
+      });
+    } else houses = a.table.houses.map(function (t) {
       var b = byDir[t.dir] || {};
       var h = { dir: t.dir, address: b.address || t.dir, group: b.group || "", lanes: b.lanes || [], stages: t.stages || {}, insp: t.insp || {}, updated: b.updated };
       return h;
@@ -183,7 +213,9 @@
     S.data = { stages: a.table.stages, inspections: a.table.inspections, houses: houses };
     houses.forEach(function (h) { h._open = openIds(h); });
     var latest = ""; houses.forEach(function (h) { if (h.updated && h.updated > latest) latest = h.updated; });
-    var foot = $("pb-asof"); if (foot && latest) foot.textContent = "Dates are copied from each house page (last updated " + shortDate(latest) + "). A dash means no date is on file.";
+    var foot = $("pb-asof");
+    if (foot && a.feed) foot.textContent = "Stages and dates come from ProjectBoard" + (latest ? " (updated " + shortDate(latest) + ")" : "") + ". Only houses switched on there show here. A dash means no date is on file.";
+    else if (foot && latest) foot.textContent = "Dates are copied from each house page (last updated " + shortDate(latest) + "). A dash means no date is on file.";
   }
   function off() { mount.innerHTML = '<div class="pb-msg">ProjectBoard is not turned on for this builder.</div>'; $("pb-filters").hidden = true; }
   function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
@@ -191,11 +223,15 @@
   var cacheKey = "pb-last-table";
   try { var c = JSON.parse(localStorage.getItem(cacheKey) || "null"); if (c && c.board && c.table) { prep(c); render(false); } } catch (e) {}
 
-  Promise.all([getJSON(root + "edition.json"), getJSON(here + "enabled.json"), getJSON(here + "data.json"), getJSON(here + "table.json")])
+  function getFeed() {                                        // never blocks the board: any problem -> null -> table.json
+    return fetch(FEED, { cache: "no-store", mode: "cors" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.ok && Array.isArray(j.projects) ? j.projects : null; }).catch(function () { return null; });
+  }
+  Promise.all([getJSON(root + "edition.json"), getJSON(here + "enabled.json"), getJSON(here + "data.json"), getJSON(here + "table.json"), getFeed()])
     .then(function (a) {
       var ed = a[0].edition, on = (a[1].enabled || []).indexOf(ed) >= 0;
       if (!on || a[2].builder !== ed) { try { localStorage.removeItem(cacheKey); } catch (e) {} off(); return; }
-      var pack = { board: a[2], table: a[3] };
+      var pack = { board: a[2], table: a[3], feed: a[4] };
       try { localStorage.setItem(cacheKey, JSON.stringify(pack)); } catch (e) {}
       prep(pack); render(true);
     })
