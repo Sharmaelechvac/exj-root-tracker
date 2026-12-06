@@ -1,0 +1,4 @@
+{
+  "note": "ProjectBoard is ON only for the builder editions listed here. To switch it on for another builder, add that builder's edition id (the 'edition' value in its edition.json) and give it its own projectboard/data.json.",
+  "enabled": ["exj"]
+}

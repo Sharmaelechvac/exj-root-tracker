@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" class="sk" data-theme="track"><head><meta charset="utf-8"><script data-spa-redirect>if(window===window.top)location.replace("../#/projectboard/")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHARMATRACK — EXJ Root ProjectBoard</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EXJ Board">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><script>(function(){try{if(localStorage.getItem("sk-scheme")==="dark"){var d=document.documentElement;d.setAttribute("data-scheme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d.getAttribute("data-theme")==="track"?"#1C1C1E":"#1a2f61"}}catch(e){}})()</script>
+<link rel="stylesheet" href="https://sharma-kit.sharma-crew.workers.dev/sharma-kit.css"><script src="https://sharma-kit.sharma-crew.workers.dev/sharma-kit.js" defer></script>
+<link rel="stylesheet" href="../styles.css?v=32">
+<link rel="stylesheet" href="../sk-bridge.css?v=6">
+<link rel="icon" href="../sharmatrack-app-icon.png">
+<link rel="apple-touch-icon" href="../sharmatrack-app-icon.png">
+<style>
+/* ProjectBoard — one glance: every address, its phase (trade named), its ready date.
+   Navy #264387 + gold #F0A846. Light by default; follows the shared Light/Dark switch
+   (html[data-scheme="dark"]). All text 18px or larger, taps 48px or larger. No prices. */
+.pb{--pb-navy:#264387;--pb-gold:#F0A846;--pb-ink:#14213d;--pb-mut:#4a5568;--pb-card:#fff;--pb-line:#dde3ee;--pb-plate:#fff;
+  --pb-ok-bg:#E4F5E9;--pb-ok-fg:#176B32;--pb-soon-bg:rgba(38,67,135,.12);--pb-soon-fg:#264387;--pb-tbd-bg:rgba(240,168,70,.26);--pb-tbd-fg:#6b3f00;
+  --pb-head:#264387;font-size:18px;color:var(--pb-ink);max-width:560px;margin:0 auto;padding:14px 16px 28px}
+html.sk[data-scheme="dark"] .pb{--pb-ink:#f2f5fb;--pb-mut:#b4bdd0;--pb-card:#232733;--pb-line:#363c4d;--pb-plate:#fff;
+  --pb-ok-bg:rgba(48,209,88,.18);--pb-ok-fg:#7be09a;--pb-soon-bg:rgba(94,129,214,.26);--pb-soon-fg:#c3d1ff;--pb-tbd-bg:rgba(240,168,70,.24);--pb-tbd-fg:#ffd38c;--pb-head:#c3d1ff}
+.pb *{box-sizing:border-box}
+.pb-logos{display:flex;align-items:stretch;justify-content:center;gap:12px;margin:2px 0 14px}
+.pb-plate{flex:1 1 0;min-width:0;height:64px;background:var(--pb-plate);border:1px solid var(--pb-line);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:6px 10px;overflow:hidden}
+.pb-plate img{max-height:100%;max-width:100%;object-fit:contain;display:block}
+.pb-init{font-size:22px;font-weight:900;color:var(--pb-navy);letter-spacing:.04em}
+.pb h1{font-size:34px;line-height:1.1;font-weight:900;margin:4px 0 4px;color:var(--pb-head);letter-spacing:-.01em;text-transform:none}
+.pb-sub{font-size:18px;font-weight:600;color:var(--pb-mut);margin:0 0 14px}
+.pb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 6px}
+.pb-stat{border-radius:14px;padding:10px 6px;text-align:center;min-height:68px;display:flex;flex-direction:column;justify-content:center}
+.pb-stat b{display:block;font-size:30px;line-height:1;font-weight:900}
+.pb-stat span{display:block;font-size:18px;font-weight:800;margin-top:3px}
+.pb-stat.ok{background:var(--pb-ok-bg);color:var(--pb-ok-fg)}
+.pb-stat.soon{background:var(--pb-soon-bg);color:var(--pb-soon-fg)}
+.pb-stat.tbd{background:var(--pb-tbd-bg);color:var(--pb-tbd-fg)}
+.pb-sec{font-size:18px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--pb-head);margin:22px 2px 8px;display:flex;align-items:center;gap:8px}
+.pb-sec::after{content:"";flex:1;height:2px;background:var(--pb-gold);opacity:.7;border-radius:2px}
+.pb-card{display:block;text-decoration:none;color:inherit;background:var(--pb-card);border:1px solid var(--pb-line);border-radius:16px;padding:12px 14px 12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(16,24,40,.08);min-height:48px;position:relative;transition:transform .12s ease}
+.pb-card:active{transform:scale(.985)}
+.pb-addr{text-transform:none;letter-spacing:0;font-size:21px;font-weight:900;line-height:1.2;color:var(--pb-ink);margin:0;padding-right:26px}
+.pb-chev{position:absolute;right:12px;top:14px;width:22px;height:22px;color:var(--pb-mut)}
+.pb-grp{font-size:18px;font-weight:700;color:var(--pb-mut);margin:1px 0 0}
+.pb-lane{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:4px 0 4px 12px;margin-top:6px;border-left:6px solid var(--pb-navy);border-radius:3px}
+.pb-lane.hvac{border-left-color:var(--pb-gold)}
+.pb-phase{font-size:19px;font-weight:800;line-height:1.2;flex:1 1 auto;min-width:0}
+.pb-chip{flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:18px;font-weight:800;line-height:1;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.pb-chip.ok{background:var(--pb-ok-bg);color:var(--pb-ok-fg)}
+.pb-chip.soon{background:var(--pb-soon-bg);color:var(--pb-soon-fg)}
+.pb-chip.tbd{background:var(--pb-tbd-bg);color:var(--pb-tbd-fg)}
+.pb-meta{font-size:18px;font-weight:600;color:var(--pb-mut);margin:6px 0 0;line-height:1.3}
+.pb-msg{font-size:19px;font-weight:700;color:var(--pb-mut);text-align:center;padding:36px 8px}
+.pb-skel{height:150px;border-radius:16px;margin-bottom:10px;background:linear-gradient(90deg,var(--pb-line) 25%,transparent 40%,var(--pb-line) 60%);background-size:800px 100%;animation:pbsh 1.4s infinite linear;opacity:.5}
+@keyframes pbsh{0%{background-position:-400px 0}100%{background-position:400px 0}}
+.pb-foot{text-align:center;margin:30px 0 4px}
+.pb-foot img{width:44px;height:44px;border-radius:11px;display:block;margin:0 auto}
+.pb-foot b{display:block;font-size:18px;font-weight:900;letter-spacing:.2em;color:var(--pb-head);margin-top:8px}
+.pb-foot span{display:block;font-size:18px;font-weight:700;color:var(--pb-mut);margin-top:2px}
+@media (prefers-reduced-motion:reduce){.pb-skel{animation:none}.pb-card{transition:none}}
+</style>
+</head><body class="sk">
+<div class="sk-offline" aria-live="polite"></div>
+<div class="wrap nobar pb" id="pb">
+  <div class="pb-logos">
+    <span class="pb-plate"><img src="../logo.png?v=2" alt="Sharma Electric &amp; HVAC"></span>
+    <span class="pb-plate"><img src="../logo-exj.png" alt="EXJ Root LLC" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pb-init',textContent:'EXJ'}))"></span>
+  </div>
+  <h1>ProjectBoard</h1>
+  <p class="pb-sub">EXJ Root · every address at a glance</p>
+  <div id="pb-stats" class="pb-stats" aria-live="polite"></div>
+  <div id="pb-list"><div class="pb-skel"></div><div class="pb-skel"></div><div class="pb-skel"></div></div>
+  <div class="pb-foot"><img src="../sharmatrack-app-icon.png" alt="SHARMATRACK"><b>SHARMATRACK</b><span>Developed by Sanjay Sharma</span></div>
+</div>
+<script src="board.js?v=1" defer></script>
+</body></html>
