@@ -49,9 +49,9 @@
   ];
 
   var TUG_FREE_PREFIX = "TUG \u00b7 ";
-  var FREE_PREFIX = { tug: TUG_FREE_PREFIX, rough: "ROUGH \u00b7 ", hrough: "HVAC ROUGH \u00b7 " };
+  var FREE_PREFIX = { tug: TUG_FREE_PREFIX, rough: "ROUGH \u00b7 ", hrough: "HVAC ROUGH \u00b7 ", ug: "UNDERGROUND \u00b7 " };
   function freePrefix(phaseName) { return FREE_PREFIX[phaseName] || TUG_FREE_PREFIX; }
-  function isFreePhase(phaseName) { return phaseName === "tug" || phaseName === "rough" || phaseName === "hrough"; }
+  function isFreePhase(phaseName) { return phaseName === "tug" || phaseName === "rough" || phaseName === "hrough" || phaseName === "ug"; }
   /* TUG captions — legacy preset list (kept only so photos filed under the
      old caption-entry system still land in the TUG gallery). */
   /* TUG captions — temporary underground service install (8). Added at
@@ -66,8 +66,12 @@
     { en: "TUG complete — wide shot", es: "TUG completo — foto general", pt: "TUG completo — foto geral" }
   ];
 
-  /* Underground captions — permanent underground service run (8). Its own
-     section, separate from TUG. */
+  /* Underground captions — LEGACY match list only (Sanjay 2026-12-06:
+     Underground is a plain add-photos area now — no caption tiles, no
+     checklist, nothing gates the stage on a specific photo). These strings
+     are kept solely so photos already filed under the old checklist
+     captions still land in the Underground gallery; new uploads use the
+     "UNDERGROUND · " free prefix and render plain. */
   var UG = [
     { en: "Trench open — full UG run", es: "Zanja abierta — tramo UG completo", pt: "Vala aberta — trecho UG completo" },
     { en: "Conduit laid in trench", es: "Conduit colocado en la zanja", pt: "Eletroduto colocado na vala" },
@@ -554,6 +558,25 @@
     });
     return html + "</div>";
   }
+  /* Plain gallery (Underground): photo + uploader/date only — no caption
+     titles, no checklist cards. */
+  function plainTilesHtml(rows) {
+    if (!rows.length) return "";
+    var html = '<div class="tiles">';
+    rows.forEach(function (p) {
+      var u = esc(fileUrl(p));
+      var isVideo = /\.(mp4|mov|webm|m4v)$/i.test(p.key || p.url || "") || (p.content_type || "").indexOf("video") === 0;
+      var parts = [];
+      if (p.uploader) parts.push(esc(p.uploader));
+      if (p.taken_at) parts.push(esc(new Date(p.taken_at).toLocaleString()));
+      if (p.lat != null) parts.push(Number(p.lat).toFixed(5) + ", " + Number(p.lng).toFixed(5));
+      html += "<figure>" + (isVideo
+        ? '<video src="' + u + '" controls preload="metadata"></video>'
+        : '<img class="zoomable" src="' + u + '" alt="" loading="lazy">') +
+        "<figcaption>" + parts.join(" \u00b7 ") + "</figcaption></figure>";
+    });
+    return html + "</div>";
+  }
   function renderList(phaseName, merged) {
     var list = listFor(phaseName), prefix = prefixFor(phaseName), done = 0;
     list.forEach(function (c, i) {
@@ -579,7 +602,10 @@
     var tugTilesEl = document.getElementById("tug-tiles");
     if (tugTilesEl) tugTilesEl.innerHTML = tugTilesHtml(tugRows);
     var tugDone = tugRows.length;
-    var ugDone = renderList("ug", merged);
+    var ugRows = merged.filter(function (p) { return isFreePhoto("ug", p); });
+    var ugTilesEl = document.getElementById("ug-tiles");
+    if (ugTilesEl) ugTilesEl.innerHTML = plainTilesHtml(ugRows);
+    var ugDone = ugRows.length;
     var hroughRows = merged.filter(function (p) { return isFreePhoto("hrough", p); });
     var hroughTilesEl = document.getElementById("hrough-tiles");
     if (hroughTilesEl) hroughTilesEl.innerHTML = tugTilesHtml(hroughRows);
@@ -593,7 +619,7 @@
     var rd = document.getElementById("rough-done"); if (rd) rd.textContent = roughDone + " " + t().photosWord;
     var td = document.getElementById("trim-done"); if (td) td.textContent = trimDone + " " + t().done12;
     var gd = document.getElementById("tug-done"); if (gd) gd.textContent = tugDone + " " + t().photosWord;
-    var ud = document.getElementById("ug-done"); if (ud) ud.textContent = ugDone + " " + t().done8;
+    var ud = document.getElementById("ug-done"); if (ud) ud.textContent = ugDone + " " + t().photosWord;
     var hd = document.getElementById("hrough-done"); if (hd) hd.textContent = hroughDone + " " + t().photosWord;
     var hd2 = document.getElementById("htrim-done"); if (hd2) hd2.textContent = htrimDone + " " + t().done12;
     var hd3 = document.getElementById("hstart-done"); if (hd3) hd3.textContent = hstartDone + " " + t().done8;
@@ -670,10 +696,6 @@
       var _c = el.closest(".capcard"); var _m = _c && /(\d+)$/.exec(_c.id); var _i = _m ? Number(_m[1]) : i;
       if (TUG[_i]) el.textContent = TUG[_i][lang];
     });
-    document.querySelectorAll("#phase-ug .capcard .cap").forEach(function (el, i) {
-      var _c = el.closest(".capcard"); var _m = _c && /(\d+)$/.exec(_c.id); var _i = _m ? Number(_m[1]) : i;
-      if (UG[_i]) el.textContent = UG[_i][lang];
-    });
     document.querySelectorAll("#phase-hrough .capcard .cap").forEach(function (el, i) {
       var _c = el.closest(".capcard"); var _m = _c && /(\d+)$/.exec(_c.id); var _i = _m ? Number(_m[1]) : i;
       if (HROUGH[_i]) el.textContent = HROUGH[_i][lang];
@@ -729,6 +751,9 @@
         var tc = document.getElementById("tug-caption");
         handleFiles(inp.files, "tug", null, tc ? tc.value : "");
         if (tc) tc.value = "";
+      }
+      else if (idx === "ugfree") {
+        handleFiles(inp.files, "ug", null, "");
       }
       else if (idx === "roughfree" || idx === "hroughfree") {
         var ph = idx === "roughfree" ? "rough" : "hrough";

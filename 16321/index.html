@@ -283,15 +283,14 @@
     <button type="button" data-phase="htrim" data-i18n="tabHTrim">Machine &amp; Trims</button>
   </div>
   <div class="section" id="phase-ug" hidden>
-    <h2><span data-i18n="ugIn">Underground</span> — <span id="ug-done">0 of 8 done</span></h2>
-
-  <div class="capcard" id="ucap-1">
-    <div class="top"><span class="cap">Conduit laid in trench</span><span class="status">Needs photo</span></div>
-    <div class="btns">
-      <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="1" data-phase="ug"></label>
-      <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="1" data-phase="ug"></label>
+    <h2><span data-i18n="ugIn">Underground</span> — <span id="ug-done">0 photos</span></h2>
+    <div id="ug-tiles"></div>
+    <div class="freecap">
+      <div class="btns">
+        <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="ugfree"></label>
+        <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="ugfree"></label>
+      </div>
     </div>
-  </div>
   </div>
     <div class="section" id="phase-tug" hidden>
     <h2><span data-i18n="tugIn">TUG Install</span> — <span id="tug-done">0 photos</span></h2>
@@ -517,7 +516,7 @@
   <label class="ogal"><span data-i18n="otherGallery">Other gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="other"></label>
 </div></div>
 <script>window.JOB_PAGE = { id: "16321", defaultMeta: { inspection_status: "passed" }, address: "16321 SW 26th Terrace Rd, Ocala, FL 34473", phase: "tug" };</script>
-<script src="../app.js?v=32"></script>
+<script src="../app.js?v=33"></script>
 <script src="../collapse.js?v=2" defer></script>
 <script src="../sk-init.js?v=2" defer></script>
 </body></html>
