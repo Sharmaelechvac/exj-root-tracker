@@ -43,7 +43,7 @@
   function groupLine(h) {
     var mark;
     if (h.group === "Infinity") {
-      mark = '<img class="pb-glogo" src="../logo-infinity.png" alt="Infinity Homes Developments">';
+      mark = '<img class="pb-glogo" src="../logo-infinity.svg" alt="Infinity Homes Developments">';
     } else if (h.group === "Morgan Weston") {
       mark = '<span class="pb-init" aria-label="Morgan Weston">MW</span>';
     } else {
