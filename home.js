@@ -123,6 +123,23 @@
       });
     });
   }
+
+  /* ProjectBoard tile: shown only when this builder edition is listed in projectboard/enabled.json.
+     The tile is in the page by default (this is the EXJ edition), so there is no pop-in; if the
+     edition is ever taken off the list the tile is hidden here. */
+  function gateProjectBoard() {
+    var tiles = document.querySelectorAll("[data-projectboard]");
+    if (!tiles.length) return;
+    Promise.all([
+      fetch("edition.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+      fetch("projectboard/enabled.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
+    ]).then(function (a) {
+      var on = (a[1].enabled || []).indexOf(a[0].edition) >= 0;
+      tiles.forEach(function (t) { t.hidden = !on; t.style.display = on ? "" : "none"; });
+    }).catch(function () { /* offline: leave the tile as shipped */ });
+  }
+  gateProjectBoard();
+
   renderText();
   loadSeedsThenCounts();
 
