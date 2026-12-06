@@ -1,10 +1,10 @@
 # ProjectBoard (EXJ Root)
 
-One screen: every address, its current phase (trade always named), and the date it is ready. Sorted by ready date; "Date TBD" last.
+One interactive table: a row per address, a column for every stage (job order) and every Sharma-trade inspection, each with its date. Tap a header to sort (tap again to reverse, a third time to reset), search by address, filter by builder and by the stage that is open now, tap a row to open the house.
 
-- **Who gets it:** only builder editions listed in `projectboard/enabled.json` (`"enabled": ["exj"]`). The edition id is the `edition` value in `edition.json`. To switch on another builder later: add its id there and give that repo its own `projectboard/data.json`.
-- **Where the data is:** `projectboard/data.json`, copied from each home's own page (the "What's Next" stage list and "Ready dates on record"). Nothing is guessed: a missing date is `null` and shows as **Date TBD**.
-- **After any edit of data.json run:** `python3 tools/projectboard_check.py` (checks every phase and date against the house pages; also fails on price-like text).
+- **Stages (columns):** Underground, TUG Install, Elec Rough-In, HVAC Rough-In, Elec Trim, HVAC Machine & Trims. A green check is done (its date); an outlined "Ready" chip is a ready date that has not happened yet; a gold cell is a stage that is open now; a dash means no date on file.
+- **Inspections (columns):** Underground, TUG (Preliminary Power Release), Rough Elec, Rough HVAC - result (Passed / Failed / Cancelled / Scheduled) and date.
+- **Who gets it:** only builder editions listed in `projectboard/enabled.json` (`"enabled": ["exj"]`).
+- **Where the data is:** `projectboard/table.json` (every stage + inspection cell) and `projectboard/data.json` (which stages are open now, builder, last update), all copied from each home's own page (What's Next, Completed Tasks, Inspection Records). Nothing is guessed: a missing date has no date key and shows as a dash. Builder inspections on the same permit (plumbing, foundation, lintel, roof, siding...) are not Sharma trades and are not in the table.
+- **After any edit run both checks:** `python3 tools/projectboard_check.py` and `python3 tools/projectboard_table_check.py` (every stage, result, number and date is checked against the house page; also fail on price-like text).
 - **Read-only:** no uploads, no sign-in, no secrets, no prices.
-
-- **Logos:** Infinity uses the official logo from infinityhomesgroup.com (`logo-infinity.png`). Morgan Weston has no official logo on file, so the board and hub tiles use an MW initials badge (the name is in the alt text / label).
