@@ -163,7 +163,7 @@
     </section>
     <section class="hp-sec" id="hp-tasks" aria-label="Electrical task list">
       <h2>Electrical Tasks</h2>
-      <p class="lede">TIFA build-out — crew checklist · <span id="tifa-tasks-count">0 of 7 done</span> · set by Sanjay, Mon Dec 7, 2026.</p>
+      <p class="lede">TIFA build-out — crew checklist · <span id="tifa-tasks-count">0 of 8 done</span> · set by Sanjay, Mon Dec 7, 2026.</p>
       <ul class="hp-tasks">
         <li><label><input type="checkbox" data-tifa-task="0"><span>Relocate boxes</span></label></li>
         <li><label><input type="checkbox" data-tifa-task="1"><span>Service installation with disconnect</span></label></li>
@@ -172,9 +172,10 @@
         <li><label><input type="checkbox" data-tifa-task="4"><span>Lighting switch back door</span></label></li>
         <li><label><input type="checkbox" data-tifa-task="5"><span>Replace MC with EMT on firewall</span></label></li>
         <li><label><input type="checkbox" data-tifa-task="6"><span>Move the bathroom outlet up</span></label></li>
+        <li><label><input type="checkbox" data-tifa-task="7"><span>Data and High voltage underground runs (underslab)</span></label></li>
       </ul>
       <script>
-      (function(){var K='tifa-tasks-v1';var boxes=document.querySelectorAll('[data-tifa-task]');var count=document.getElementById('tifa-tasks-count');function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}function render(){var done=load();var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-tifa-task'))>=0;b.checked=on;if(on)n++});if(count)count.textContent=n+' of 7 done'}boxes.forEach(function(b){b.addEventListener('change',function(){var done=load();var id=b.getAttribute('data-tifa-task');var i=done.indexOf(id);if(b.checked&&i<0)done.push(id);if(!b.checked&&i>=0)done.splice(i,1);try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}render()})});render()})();
+      (function(){var K='tifa-tasks-v1';var boxes=document.querySelectorAll('[data-tifa-task]');var count=document.getElementById('tifa-tasks-count');function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}function render(){var done=load();var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-tifa-task'))>=0;b.checked=on;if(on)n++});if(count)count.textContent=n+' of 8 done'}boxes.forEach(function(b){b.addEventListener('change',function(){var done=load();var id=b.getAttribute('data-tifa-task');var i=done.indexOf(id);if(b.checked&&i<0)done.push(id);if(!b.checked&&i>=0)done.splice(i,1);try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}render()})});render()})();
       </script>
     </section>
   </div>
