@@ -66,12 +66,14 @@
     { en: "TUG complete — wide shot", es: "TUG completo — foto general", pt: "TUG completo — foto geral" }
   ];
 
-  /* Underground captions — LEGACY match list only (Sanjay 2026-12-06:
-     Underground is a plain add-photos area now — no caption tiles, no
-     checklist, nothing gates the stage on a specific photo). These strings
-     are kept solely so photos already filed under the old checklist
-     captions still land in the Underground gallery; new uploads use the
-     "UNDERGROUND · " free prefix and render plain. */
+  /* Underground captions — the caption PICKER list (Sanjay's final Dec 6
+     spec, relayed by Mike Holt): every Underground upload gets a caption —
+     the crew picks one of these 8 or types their own — and the caption
+     renders bold under the photo, same as TUG / Electrical Rough. There is
+     NO checklist, no placeholder tiles and no "x of 8" counter, and no
+     photo (or caption) gates marking the stage complete. EN strings are
+     the storage keys; a typed caption stores under the "UNDERGROUND · "
+     free prefix. */
   var UG = [
     { en: "Trench open — full UG run", es: "Zanja abierta — tramo UG completo", pt: "Vala aberta — trecho UG completo" },
     { en: "Conduit laid in trench", es: "Conduit colocado en la zanja", pt: "Eletroduto colocado na vala" },
@@ -138,7 +140,7 @@
       roughIn: "Electrical Rough-in", trimIn: "Electrical Trim", tugIn: "TUG Install", ugIn: "Underground", hroughIn: "HVAC Rough-in", htrimIn: "HVAC Machine & Trims Install", done16: "of 16 done", done12: "of 12 done", done8: "of 8 done", done7: "of 7 done", done6: "of 6 done", done11: "of 11 done",
       tabRough: "Rough-in", tabTrim: "Trim", tabTug: "TUG", tabUg: "Underground", tabHRough: "HVAC Rough", tabHTrim: "Machine & Trims", tabHvac: "HVAC", tradeElec: "Electric", tradeHvac: "HVAC", tabHStart: "Start-Up", hstartIn: "HVAC Start-Up",
       needsPhoto: "Needs photo", camera: "Camera", gallery: "Gallery",
-      otherPhotos: "OTHER PHOTOS", otherSub: "Anything that doesn't fit a caption above.", videoRule: "Videos: 15 seconds max", tugCapPh: "Write a caption for the photo(s)", photosWord: "photos",
+      otherPhotos: "OTHER PHOTOS", otherSub: "Anything that doesn't fit a caption above.", videoRule: "Videos: 15 seconds max", tugCapPh: "Write a caption for the photo(s)", ugCustom: "Custom caption…", photosWord: "photos",
       yourName: "Your name", otherCamera: "Other camera", otherGallery: "Other gallery",
       nameFirst: "Type your name in the bar below first.",
       uploading: "Uploading…", uploaded: "Uploaded.", uploadFail: "Upload failed — try again.",
@@ -164,7 +166,7 @@
       roughIn: "Instalación eléctrica preliminar", trimIn: "Acabado eléctrico", tugIn: "Instalación TUG", ugIn: "Subterráneo", hroughIn: "Instalación HVAC preliminar", htrimIn: "Instalación de máquina y remates HVAC", done16: "de 16 listos", done12: "de 12 listos", done8: "de 8 listos", done7: "de 7 listos", done6: "de 6 listos", done11: "de 11 listos",
       tabRough: "Preliminar", tabTrim: "Remates", tabTug: "TUG", tabUg: "Subterráneo", tabHRough: "HVAC Preliminar", tabHTrim: "Máquina y Remates", tabHvac: "HVAC", tradeElec: "Eléctrico", tradeHvac: "HVAC", tabHStart: "Arranque", hstartIn: "Arranque HVAC",
       needsPhoto: "Falta foto", camera: "Cámara", gallery: "Galería",
-      otherPhotos: "OTRAS FOTOS", otherSub: "Lo que no encaje en un título de arriba.", videoRule: "Videos: máximo 15 segundos", tugCapPh: "Escribe un título para la(s) foto(s)", photosWord: "fotos",
+      otherPhotos: "OTRAS FOTOS", otherSub: "Lo que no encaje en un título de arriba.", videoRule: "Videos: máximo 15 segundos", tugCapPh: "Escribe un título para la(s) foto(s)", ugCustom: "Título personalizado…", photosWord: "fotos",
       yourName: "Tu nombre", otherCamera: "Otra cámara", otherGallery: "Otra galería",
       nameFirst: "Escribe tu nombre en la barra de abajo primero.",
       uploading: "Subiendo…", uploaded: "Subido.", uploadFail: "La subida falló — inténtalo de nuevo.",
@@ -190,7 +192,7 @@
       roughIn: "Instalação elétrica bruta", trimIn: "Acabamento elétrico", tugIn: "Instalação TUG", ugIn: "Subterrâneo", hroughIn: "Instalação HVAC bruta", htrimIn: "Instalação da máquina e acabamentos HVAC", done16: "de 16 prontos", done12: "de 12 prontos", done8: "de 8 prontos", done7: "de 7 prontos", done6: "de 6 prontos", done11: "de 11 prontos",
       tabRough: "Bruto", tabTrim: "Acabamento", tabTug: "TUG", tabUg: "Subterrâneo", tabHRough: "HVAC Bruto", tabHTrim: "Máquina e Acabamentos", tabHvac: "HVAC", tradeElec: "Elétrica", tradeHvac: "HVAC", tabHStart: "Partida", hstartIn: "Partida HVAC",
       needsPhoto: "Falta foto", camera: "Câmera", gallery: "Galeria",
-      otherPhotos: "OUTRAS FOTOS", otherSub: "Qualquer coisa que não caiba numa legenda acima.", videoRule: "Vídeos: no máximo 15 segundos", tugCapPh: "Escreva uma legenda para a(s) foto(s)", photosWord: "fotos",
+      otherPhotos: "OUTRAS FOTOS", otherSub: "Qualquer coisa que não caiba numa legenda acima.", videoRule: "Vídeos: no máximo 15 segundos", tugCapPh: "Escreva uma legenda para a(s) foto(s)", ugCustom: "Legenda personalizada…", photosWord: "fotos",
       yourName: "Seu nome", otherCamera: "Outra câmera", otherGallery: "Outra galeria",
       nameFirst: "Seu nome é opcional. Adicione-o abaixo apenas se quiser suas fotos identificadas.",
       uploading: "Enviando…", uploaded: "Enviado.", uploadFail: "O envio falhou — tente de novo.",
@@ -547,7 +549,7 @@
       var u = esc(fileUrl(p));
       var isVideo = /\.(mp4|mov|webm|m4v)$/i.test(p.key || p.url || "") || (p.content_type || "").indexOf("video") === 0;
       var capText = p.caption;
-      ["tug", "rough", "hrough"].forEach(function (ph) { var px = freePrefix(ph); if (capText.indexOf(px) === 0) capText = capText.slice(px.length); });
+      ["tug", "rough", "hrough", "ug"].forEach(function (ph) { var px = freePrefix(ph); if (capText.indexOf(px) === 0) capText = capText.slice(px.length); });
       var parts = [];
       if (p.uploader) parts.push(esc(p.uploader));
       if (p.taken_at) parts.push(esc(new Date(p.taken_at).toLocaleString()));
@@ -555,25 +557,6 @@
         ? '<video src="' + u + '" controls preload="metadata"></video>'
         : '<img class="zoomable" src="' + u + '" alt="" loading="lazy">') +
         "<figcaption><b>" + esc(capText) + "</b>" + (parts.length ? "<span>" + parts.join(" \u00b7 ") + "</span>" : "") + "</figcaption></figure>";
-    });
-    return html + "</div>";
-  }
-  /* Plain gallery (Underground): photo + uploader/date only — no caption
-     titles, no checklist cards. */
-  function plainTilesHtml(rows) {
-    if (!rows.length) return "";
-    var html = '<div class="tiles">';
-    rows.forEach(function (p) {
-      var u = esc(fileUrl(p));
-      var isVideo = /\.(mp4|mov|webm|m4v)$/i.test(p.key || p.url || "") || (p.content_type || "").indexOf("video") === 0;
-      var parts = [];
-      if (p.uploader) parts.push(esc(p.uploader));
-      if (p.taken_at) parts.push(esc(new Date(p.taken_at).toLocaleString()));
-      if (p.lat != null) parts.push(Number(p.lat).toFixed(5) + ", " + Number(p.lng).toFixed(5));
-      html += "<figure>" + (isVideo
-        ? '<video src="' + u + '" controls preload="metadata"></video>'
-        : '<img class="zoomable" src="' + u + '" alt="" loading="lazy">') +
-        "<figcaption>" + parts.join(" \u00b7 ") + "</figcaption></figure>";
     });
     return html + "</div>";
   }
@@ -604,7 +587,7 @@
     var tugDone = tugRows.length;
     var ugRows = merged.filter(function (p) { return isFreePhoto("ug", p); });
     var ugTilesEl = document.getElementById("ug-tiles");
-    if (ugTilesEl) ugTilesEl.innerHTML = plainTilesHtml(ugRows);
+    if (ugTilesEl) ugTilesEl.innerHTML = tugTilesHtml(ugRows);
     var ugDone = ugRows.length;
     var hroughRows = merged.filter(function (p) { return isFreePhoto("hrough", p); });
     var hroughTilesEl = document.getElementById("hrough-tiles");
@@ -669,6 +652,25 @@
     });
     renderPhotos();
   }
+  /* Underground caption picker: the 8 UG captions in the current language
+     plus a "custom" entry (the typed box beside it wins when filled). */
+  function fillUgPick() {
+    var sel = document.getElementById("ug-pick");
+    if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = "";
+    UG.forEach(function (c, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = c[lang];
+      sel.appendChild(o);
+    });
+    var oc = document.createElement("option");
+    oc.value = "custom";
+    oc.textContent = t().ugCustom;
+    sel.appendChild(oc);
+    if (cur) sel.value = cur;
+  }
   function renderText() {
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
@@ -713,6 +715,7 @@
     var nameInp = document.getElementById("uploader-name");
     if (nameInp) nameInp.placeholder = t().yourName;
     document.title = "SHARMATRACK — " + JOB.address;
+    fillUgPick();
     renderJobMeta();
     renderPhotos();
   }
@@ -753,7 +756,17 @@
         if (tc) tc.value = "";
       }
       else if (idx === "ugfree") {
-        handleFiles(inp.files, "ug", null, "");
+        var uc = document.getElementById("ug-caption");
+        var up = document.getElementById("ug-pick");
+        var uTxt = uc ? uc.value.trim() : "";
+        if (uTxt) {
+          handleFiles(inp.files, "ug", null, uTxt);
+        } else {
+          var pi = up && up.value !== "custom" ? Number(up.value) : 0;
+          if (!(pi >= 0 && pi < UG.length)) pi = 0;
+          handleFiles(inp.files, "ug", pi);
+        }
+        if (uc) uc.value = "";
       }
       else if (idx === "roughfree" || idx === "hroughfree") {
         var ph = idx === "roughfree" ? "rough" : "hrough";

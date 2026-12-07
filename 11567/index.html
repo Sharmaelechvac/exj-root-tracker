@@ -245,7 +245,9 @@
     <h2><span data-i18n="ugIn">Underground</span> — <span id="ug-done">0 photos</span></h2>
     <div id="ug-tiles"></div>
     <div class="freecap">
-      <div class="btns">
+            <select id="ug-pick" aria-label="Caption"></select>
+      <input type="text" id="ug-caption" data-i18n-ph="tugCapPh" placeholder="Write a caption for the photo(s)" autocomplete="off">
+<div class="btns">
         <label class="cam"><span data-i18n="camera">Camera</span><input type="file" accept="image/*,video/*" capture="environment" data-caption="ugfree"></label>
         <label class="gal"><span data-i18n="gallery">Gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="ugfree"></label>
       </div>
@@ -476,7 +478,7 @@
   <label class="ogal"><span data-i18n="otherGallery">Other gallery</span><input type="file" accept="image/*,video/*" multiple data-caption="other"></label>
 </div></div>
 <script>window.JOB_PAGE = { id: "11567", address: "11567 Regency Village Dr, Ste C14, Orlando, FL", phase: "rough" };</script>
-<script src="../app.js?v=33"></script>
+<script src="../app.js?v=34"></script>
 <script src="../collapse.js?v=2" defer></script>
 <script src="../sk-init.js?v=2" defer></script>
 </body></html>
