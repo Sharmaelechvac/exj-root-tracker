@@ -454,5 +454,53 @@
   "name": "14065-elec-rough-walkthrough.mp4",
   "taken_at": "2026-12-06T17:22:00",
   "media_type": "video/mp4"
+ },
+ {
+  "job": "16321",
+  "caption": "HVAC ROUGH · Walkthrough — ductwork in trusses, return drop in (Sun Dec 6, 2026)",
+  "url": "seed-photos/16321-hvac-rough-walkthrough.mp4?v=10",
+  "name": "16321-hvac-rough-walkthrough.mp4",
+  "taken_at": "2026-12-06T20:43:00",
+  "media_type": "video/mp4"
+ },
+ {
+  "job": "16321",
+  "caption": "HVAC ROUGH · Return drop and return box — framed wall",
+  "url": "seed-photos/16321-hvac-rough-return-drop.jpg?v=10",
+  "name": "16321-hvac-rough-return-drop.jpg",
+  "taken_at": "2026-12-06T20:43:10",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "16321",
+  "caption": "HVAC ROUGH · Main trunk and flex runs in trusses — living area",
+  "url": "seed-photos/16321-hvac-rough-trunk-wide.jpg?v=10",
+  "name": "16321-hvac-rough-trunk-wide.jpg",
+  "taken_at": "2026-12-06T20:43:20",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "16321",
+  "caption": "HVAC ROUGH · Duct runs and supply boot in trusses",
+  "url": "seed-photos/16321-hvac-rough-duct-runs.jpg?v=10",
+  "name": "16321-hvac-rough-duct-runs.jpg",
+  "taken_at": "2026-12-06T20:43:30",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "16321",
+  "caption": "HVAC ROUGH · Ductwork over framed rooms",
+  "url": "seed-photos/16321-hvac-rough-room-ducts.jpg?v=10",
+  "name": "16321-hvac-rough-room-ducts.jpg",
+  "taken_at": "2026-12-06T20:43:40",
+  "media_type": "image/jpeg"
+ },
+ {
+  "job": "16321",
+  "caption": "HVAC ROUGH · Trunk drop at air handler platform",
+  "url": "seed-photos/16321-hvac-rough-air-handler.jpg?v=10",
+  "name": "16321-hvac-rough-air-handler.jpg",
+  "taken_at": "2026-12-06T20:43:50",
+  "media_type": "image/jpeg"
  }
 ]
