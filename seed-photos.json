@@ -518,5 +518,53 @@
   "name": "11567-50a-box.jpg",
   "taken_at": "2026-12-07T09:52:05",
   "media_type": "image"
+ },
+ {
+  "job": "11567",
+  "caption": "SERVICE · Exterior pull box - service conductors coming up from underground PVC (cover off)",
+  "url": "seed-photos/11567-service-200a-1.jpg?v=10",
+  "name": "11567-service-200a-1.jpg",
+  "taken_at": "2026-12-08T12:00:00",
+  "media_type": "image"
+ },
+ {
+  "job": "11567",
+  "caption": "SERVICE · Meter center - 200A breaker and service conductors landing",
+  "url": "seed-photos/11567-service-200a-2.jpg?v=10",
+  "name": "11567-service-200a-2.jpg",
+  "taken_at": "2026-12-08T12:00:00",
+  "media_type": "image"
+ },
+ {
+  "job": "11567",
+  "caption": "SERVICE · Overhead EMT runs on strut and hangers",
+  "url": "seed-photos/11567-service-200a-3.jpg?v=10",
+  "name": "11567-service-200a-3.jpg",
+  "taken_at": "2026-12-08T12:00:00",
+  "media_type": "image"
+ },
+ {
+  "job": "11567",
+  "caption": "SERVICE · Panel and disconnect on red wall with EMT drops",
+  "url": "seed-photos/11567-service-200a-4.jpg?v=10",
+  "name": "11567-service-200a-4.jpg",
+  "taken_at": "2026-12-08T12:00:00",
+  "media_type": "image"
+ },
+ {
+  "job": "11567",
+  "caption": "SERVICE · EMT riser down the stud wall to an LB",
+  "url": "seed-photos/11567-service-200a-5.jpg?v=10",
+  "name": "11567-service-200a-5.jpg",
+  "taken_at": "2026-12-08T12:00:00",
+  "media_type": "image"
+ },
+ {
+  "job": "11567",
+  "caption": "SERVICE · LB fitting at the base of the EMT riser",
+  "url": "seed-photos/11567-service-200a-6.jpg?v=10",
+  "name": "11567-service-200a-6.jpg",
+  "taken_at": "2026-12-08T12:00:00",
+  "media_type": "image"
  }
 ]

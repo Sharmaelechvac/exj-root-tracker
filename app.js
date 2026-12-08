@@ -49,7 +49,7 @@
   ];
 
   var TUG_FREE_PREFIX = "TUG \u00b7 ";
-  var FREE_PREFIX = { tug: TUG_FREE_PREFIX, rough: "ROUGH \u00b7 ", hrough: "HVAC ROUGH \u00b7 ", ug: "UNDERGROUND \u00b7 " };
+  var FREE_PREFIX = { tug: TUG_FREE_PREFIX, rough: "ROUGH \u00b7 ", hrough: "HVAC ROUGH \u00b7 ", ug: "UNDERGROUND \u00b7 ", svc: "SERVICE \u00b7 " };
   function freePrefix(phaseName) { return FREE_PREFIX[phaseName] || TUG_FREE_PREFIX; }
   function isFreePhase(phaseName) { return phaseName === "tug" || phaseName === "rough" || phaseName === "hrough" || phaseName === "ug"; }
   /* TUG captions — legacy preset list (kept only so photos filed under the
@@ -549,7 +549,7 @@
       var u = esc(fileUrl(p));
       var isVideo = /\.(mp4|mov|webm|m4v)$/i.test(p.key || p.url || "") || (p.content_type || "").indexOf("video") === 0;
       var capText = p.caption;
-      ["tug", "rough", "hrough", "ug"].forEach(function (ph) { var px = freePrefix(ph); if (capText.indexOf(px) === 0) capText = capText.slice(px.length); });
+      ["tug", "rough", "hrough", "ug", "svc"].forEach(function (ph) { var px = freePrefix(ph); if (capText.indexOf(px) === 0) capText = capText.slice(px.length); });
       var parts = [];
       if (p.uploader) parts.push(esc(p.uploader));
       if (p.taken_at) parts.push(esc(new Date(p.taken_at).toLocaleString()));
@@ -589,6 +589,10 @@
     var ugTilesEl = document.getElementById("ug-tiles");
     if (ugTilesEl) ugTilesEl.innerHTML = tugTilesHtml(ugRows);
     var ugDone = ugRows.length;
+    var svcRows = merged.filter(function (p) { return p.caption && p.caption.indexOf(freePrefix("svc")) === 0; });
+    var svcTilesEl = document.getElementById("svc-tiles");
+    if (svcTilesEl) svcTilesEl.innerHTML = tugTilesHtml(svcRows);
+    var svcDoneEl = document.getElementById("svc-done"); if (svcDoneEl) svcDoneEl.textContent = svcRows.length + " " + t().photosWord;
     var hroughRows = merged.filter(function (p) { return isFreePhoto("hrough", p); });
     var hroughTilesEl = document.getElementById("hrough-tiles");
     if (hroughTilesEl) hroughTilesEl.innerHTML = tugTilesHtml(hroughRows);
@@ -767,6 +771,11 @@
           handleFiles(inp.files, "ug", pi);
         }
         if (uc) uc.value = "";
+      }
+      else if (idx === "svcfree") {
+        var sc = document.getElementById("svc-caption");
+        handleFiles(inp.files, "svc", null, sc ? sc.value : "");
+        if (sc) sc.value = "";
       }
       else if (idx === "roughfree" || idx === "hroughfree") {
         var ph = idx === "roughfree" ? "rough" : "hrough";
