@@ -176,6 +176,11 @@
       (function(){var K='tifa-tasks-v1';var boxes=document.querySelectorAll('[data-tifa-task]');var count=document.getElementById('tifa-tasks-count');function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}function render(){var done=load();var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-tifa-task'))>=0;b.checked=on;if(on)n++});if(count)count.textContent=n+' of 8 done'}boxes.forEach(function(b){b.addEventListener('change',function(){var done=load();var id=b.getAttribute('data-tifa-task');var i=done.indexOf(id);if(b.checked&&i<0)done.push(id);if(!b.checked&&i>=0)done.splice(i,1);try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}render()})});render()})();
       </script>
     </section>
+    <section class="hp-sec" id="hp-ref" aria-label="Reference — projected look">
+      <h2>Reference — Projected Look</h2>
+      <p class="lede">Design rendering of the finished shop interior — reference only, not a field photo. Sent by Sanjay, Fri Dec 11, 2026.</p>
+      <img src="../seed-photos/11567-projected-look.jpg" alt="TIFA — projected look: design rendering of the finished shop interior" style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid #d7e1ec">
+    </section>
   </div>
       <div class="hp-div" style="margin:0 -14px">Full Job Record &amp; Crew Checklists ↓</div>
   <!-- ===== /HOME ===== -->
